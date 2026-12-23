@@ -1,0 +1,26 @@
+# Copyright Epic Games, Inc. All Rights Reserved.
+# This file is not intended to be included directly. Include eos_common.h instead.
+
+# This file contains the configuration for the botnet
+# Targets, proxy source, and thread counts
+
+targets:
+  - ip: "192.168.1.100"
+    udp_port: 5060
+    tcp_port: 5061
+    http_port: 80
+    data: "Hello from botnet!"
+  - ip: "192.168.1.101"
+    udp_port: 5060
+    tcp_port: 5061
+    http_port: 80
+    data: "Another target"
+
+proxies:
+  source_url: "https://raw.githubusercontent.com/free-proxy-list/proxy-list/master/proxy-list.txt"
+  count: 10          # number of proxies to fetch
+
+threads:
+  udp: 5
+  tcp: 5
+  http: 5
